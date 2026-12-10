@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HealthTrack AI | Symptom Checker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <span>HealthTrack <strong>AI</strong></span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#symptom-checker">Symptom Checker</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            AI System Ready
+        </div>
+    </header>
+
+
+    <!-- Main Hero Section -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="tagline">
+                    AI-POWERED HEALTH INFORMATION
+                </span>
+
+                <h1>
+                    Understand Your Health<br>
+                    With <span>HealthTrack AI</span>
+                </h1>
+
+                <p>
+                    Select your symptoms and explore possible
+                    health conditions using our machine learning
+                    model.
+                </p>
+
+                <a href="#symptom-checker" class="hero-button">
+                    Check Your Symptoms →
+                </a>
+
+            </div>
+
+            <div class="hero-card">
+                <div class="medical-icon">✚</div>
+                <h3>Smart Symptom Analysis</h3>
+                <p>
+                    Machine learning-based educational
+                    predictions from selected symptoms.
+                </p>
+                <div class="hero-card-footer">
+                    <span class="status-dot"></span>
+                    Prediction system available
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Symptom Checker -->
+        <section class="checker-section" id="symptom-checker">
+
+            <div class="section-heading">
+                <span class="tagline">PERSONAL HEALTH INFORMATION</span>
+                <h2>Symptom Checker</h2>
+                <p>
+                    Select the symptoms you are experiencing
+                    to explore possible conditions.
+                </p>
+            </div>
+
+
+            <div class="checker-container">
+
+                <div class="checker-header">
+                    <div>
+                        <h3>Select Your Symptoms</h3>
+                        <p>Choose one or more symptoms below.</p>
+                    </div>
+
+                    <div class="symptom-counter">
+                        <span id="symptom-count">0</span>
+                        <small>Selected</small>
+                    </div>
+                </div>
+
+
+                <!-- Symptom Search -->
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="symptom-search"
+                        placeholder="Search symptoms..."
+                    >
+                </div>
+
+
+                <!-- Symptom List -->
+                <div class="symptom-list" id="symptom-list">
+
+                    {% for symptom in symptoms %}
+                    <label class="symptom-item">
+                        <input
+                            type="checkbox"
+                            class="symptom-checkbox"
+                            value="{{ symptom }}"
+                        >
+
+                        <span>
+                            {{ symptom.replace('_', ' ').title() }}
+                        </span>
+                    </label>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+
+                    <button
+                        type="button"
+                        id="clear-button"
+                        class="clear-button"
+                    >
+                        Clear Selection
+                    </button>
+
+                    <button
+                        type="button"
+                        id="predict-button"
+                        class="predict-button"
+                    >
+                        Analyze Symptoms →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Prediction Results -->
+        <section class="results-section" id="results-section">
+
+            <div class="section-heading">
+                <span class="tagline">ANALYSIS OUTPUT</span>
+                <h2>Prediction Results</h2>
+                <p>Review the model's top three possible predictions.</p>
+            </div>
+
+            <div id="results-container">
+
+                <div class="empty-result">
+                    <div class="result-icon">✚</div>
+                    <h3>Your results will appear here</h3>
+                    <p>
+                        Select your symptoms and click
+                        Analyze Symptoms to begin.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+
+            <span class="tagline">ABOUT THE PROJECT</span>
+
+            <h2>About HealthTrack AI</h2>
+
+            <p>
+                HealthTrack AI is an educational machine learning
+                project that analyzes selected symptoms and
+                provides possible disease predictions.
+                It uses a trained classification model to
+                demonstrate how artificial intelligence can
+                process symptom data.
+            </p>
+
+        </section>
+
+
+        <!-- Medical Disclaimer -->
+        <section class="disclaimer">
+
+            <strong>Important Medical Disclaimer</strong>
+
+            <p>
+                HealthTrack AI is an educational project and
+                is not a medical diagnostic tool. Predictions
+                are generated by a machine learning model and
+                may be inaccurate. Do not use these results
+                to make medical decisions or delay professional
+                medical care. Consult a qualified healthcare
+                professional for medical advice.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 HealthTrack AI.
+            Educational Machine Learning Project.
+        </p>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
